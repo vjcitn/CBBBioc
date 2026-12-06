@@ -56,15 +56,20 @@ vector of JSONL lines), `raw_stderr`, and `workspace` (as returned by
 run a v1qs question through the Pi coding agent and return its answer
 }
 \note{
-mirrors `PiProvider` in Genentech's `compbiobench-runner`
-(`run_benchmark.py`): invokes `pi --mode json --model <model> --no-session
---print <prompt>` with the working directory set to the staged
-`workspace/` folder (Pi has no `--add-dir` equivalent; filesystem/tool
-scope is just the process's cwd), then sums usage across every assistant
-`message_end` event and takes the last one's last non-empty line as the
-answer. Locally-served models (Ollama, llama.cpp's `llama-server`, etc.)
-have no catalog price, so `usage$cost_usd` is always 0 here -- only token
-counts are meaningful.
+mirrors `PiProvider` (`run_benchmark.py`) added on the
+`pi-qwen-adaptation` branch of
+[vjcitn/compbiobench-runner](https://github.com/vjcitn/compbiobench-runner)
+(since merged to `main`) to support the Pi coding agent as a harness for
+locally-served models such as Ollama's `gpt-oss:20b` and a llama.cpp-served
+Qwen3.6-35B-A3B -- this provider is not present in Genentech's upstream
+`compbiobench-runner`. `cbb_run_question()` invokes `pi --mode json --model
+<model> --no-session --print <prompt>` with the working directory set to
+the staged `workspace/` folder (Pi has no `--add-dir` equivalent;
+filesystem/tool scope is just the process's cwd), then sums usage across
+every assistant `message_end` event and takes the last one's last
+non-empty line as the answer. Locally-served models (Ollama, llama.cpp's
+`llama-server`, etc.) have no catalog price, so `usage$cost_usd` is always
+0 here -- only token counts are meaningful.
 }
 \examples{
 \dontrun{

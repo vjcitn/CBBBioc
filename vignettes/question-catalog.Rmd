@@ -18,7 +18,13 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE)
 
 [CompBioBench](https://github.com/genentech/compbiobench-runner) is a
 benchmark, developed at Genentech.  It supports evaluation of LLM coding agents
-(Claude Code, Codex, ...) on computational biology tasks.
+(Claude Code, Codex, ...) on computational biology tasks. A fork,
+[vjcitn/compbiobench-runner](https://github.com/vjcitn/compbiobench-runner),
+adds a `PiProvider` harness so that the question set can also drive the
+[Pi](https://pi.dev) coding agent (`@earendil-works/pi-coding-agent`)
+against locally-served models (e.g. Ollama's `gpt-oss:20b`, or a
+Qwen3.6-35B-A3B model served via llama.cpp); `CBBBioc::cbb_run_question()`
+mirrors that provider's `--mode json` invocation and output parsing.
 
 ```{r lib}
 library(CBBBioc)
@@ -145,6 +151,8 @@ question's files need to be fetched from cloud storage.
 # References
 
 - CompBioBench runner: <https://github.com/genentech/compbiobench-runner>
+- CompBioBench runner fork with `PiProvider` (Pi harness for locally-served
+  models): <https://github.com/vjcitn/compbiobench-runner>
 - `CBBBioc` source: <https://github.com/vjcitn/CBBBioc>
 
 # Session info

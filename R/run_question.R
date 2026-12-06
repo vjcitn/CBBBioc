@@ -18,9 +18,13 @@
 #' `cost_usd`)
 #' @note Pi attaches a `usage` object to every assistant `message_end` event,
 #' but it reports only that one streamed turn's usage, not the session's
-#' cumulative usage -- so, as in `compbiobench-runner`'s `PiProvider.parse_output()`,
-#' token counts here are summed across every assistant `message_end` event, and
-#' the answer is taken from the last one's last non-empty text line
+#' cumulative usage -- so, as in `PiProvider.parse_output()` from the
+#' `pi-qwen-adaptation` branch of
+#' [vjcitn/compbiobench-runner](https://github.com/vjcitn/compbiobench-runner)
+#' (merged to `main`; `PiProvider` is not present in Genentech's upstream
+#' `compbiobench-runner`), token counts here are summed across every
+#' assistant `message_end` event, and the answer is taken from the last
+#' one's last non-empty text line
 #' @keywords internal
 .cbb_pi_parse_events = function(raw_lines) {
   total_input = total_output = total_cache_read = total_cache_write = 0
@@ -101,15 +105,20 @@
 #' (token counts and cost, see Note), `elapsed_secs`, `raw_stdout` (character
 #' vector of JSONL lines), `raw_stderr`, and `workspace` (as returned by
 #' `cbb_setup_workspace()`)
-#' @note mirrors `PiProvider` in Genentech's `compbiobench-runner`
-#' (`run_benchmark.py`): invokes `pi --mode json --model <model> --no-session
-#' --print <prompt>` with the working directory set to the staged
-#' `workspace/` folder (Pi has no `--add-dir` equivalent; filesystem/tool
-#' scope is just the process's cwd), then sums usage across every assistant
-#' `message_end` event and takes the last one's last non-empty line as the
-#' answer. Locally-served models (Ollama, llama.cpp's `llama-server`, etc.)
-#' have no catalog price, so `usage$cost_usd` is always 0 here -- only token
-#' counts are meaningful.
+#' @note mirrors `PiProvider` (`run_benchmark.py`) added on the
+#' `pi-qwen-adaptation` branch of
+#' [vjcitn/compbiobench-runner](https://github.com/vjcitn/compbiobench-runner)
+#' (since merged to `main`) to support the Pi coding agent as a harness for
+#' locally-served models such as Ollama's `gpt-oss:20b` and a llama.cpp-served
+#' Qwen3.6-35B-A3B -- this provider is not present in Genentech's upstream
+#' `compbiobench-runner`. `cbb_run_question()` invokes `pi --mode json --model
+#' <model> --no-session --print <prompt>` with the working directory set to
+#' the staged `workspace/` folder (Pi has no `--add-dir` equivalent;
+#' filesystem/tool scope is just the process's cwd), then sums usage across
+#' every assistant `message_end` event and takes the last one's last
+#' non-empty line as the answer. Locally-served models (Ollama, llama.cpp's
+#' `llama-server`, etc.) have no catalog price, so `usage$cost_usd` is always
+#' 0 here -- only token counts are meaningful.
 #' @examples
 #' \dontrun{
 #'   res = cbb_run_question("variant-coordinate-lookup-1-q2821",

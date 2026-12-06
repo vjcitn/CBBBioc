@@ -20,8 +20,12 @@ sum Pi per-turn usage fields and extract the final answer from a `pi --mode json
 \note{
 Pi attaches a `usage` object to every assistant `message_end` event,
 but it reports only that one streamed turn's usage, not the session's
-cumulative usage -- so, as in `compbiobench-runner`'s `PiProvider.parse_output()`,
-token counts here are summed across every assistant `message_end` event, and
-the answer is taken from the last one's last non-empty text line
+cumulative usage -- so, as in `PiProvider.parse_output()` from the
+`pi-qwen-adaptation` branch of
+[vjcitn/compbiobench-runner](https://github.com/vjcitn/compbiobench-runner)
+(merged to `main`; `PiProvider` is not present in Genentech's upstream
+`compbiobench-runner`), token counts here are summed across every
+assistant `message_end` event, and the answer is taken from the last
+one's last non-empty text line
 }
 \keyword{internal}
