@@ -23,7 +23,11 @@ it in its own environment, collecting the answer and cost -- is the job of
 the companion Python tool,
 [`compbiobench-runner`](https://github.com/genentech/compbiobench-runner),
 which lives alongside this package as a sibling checkout (not an R
-dependency).
+dependency). (A fork,
+[vjcitn/compbiobench-runner](https://github.com/vjcitn/compbiobench-runner),
+adds a `PiProvider` for driving the Pi coding agent against locally-served
+models instead of Claude; `CBBBioc::cbb_run_question()` is the R-side
+counterpart to that provider -- see `?cbb_run_question`.)
 
 This vignette is not executed as R code (the commands below are Python/
 conda/shell, run outside R), but documents, with real captured output, a
@@ -255,6 +259,8 @@ follow-up vignette.
 # References
 
 - CompBioBench runner: <https://github.com/genentech/compbiobench-runner>
+- CompBioBench runner fork with `PiProvider` (Pi harness for locally-served
+  models): <https://github.com/vjcitn/compbiobench-runner>
 - `CBBBioc` source: <https://github.com/vjcitn/CBBBioc>
 
 # Session info

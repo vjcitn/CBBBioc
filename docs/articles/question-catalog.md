@@ -4,7 +4,14 @@
 
 [CompBioBench](https://github.com/genentech/compbiobench-runner) is a
 benchmark, developed at Genentech. It supports evaluation of LLM coding
-agents (Claude Code, Codex, …) on computational biology tasks.
+agents (Claude Code, Codex, …) on computational biology tasks. A fork,
+[vjcitn/compbiobench-runner](https://github.com/vjcitn/compbiobench-runner),
+adds a `PiProvider` harness so that the question set can also drive the
+[Pi](https://pi.dev) coding agent (`@earendil-works/pi-coding-agent`)
+against locally-served models (e.g. Ollama’s `gpt-oss:20b`, or a
+Qwen3.6-35B-A3B model served via llama.cpp);
+[`CBBBioc::cbb_run_question()`](https://vjcitn.github.io/CBBBioc/reference/cbb_run_question.md)
+mirrors that provider’s `--mode json` invocation and output parsing.
 
 ``` r
 
@@ -153,6 +160,9 @@ cloud storage.
 
 - CompBioBench runner:
   <https://github.com/genentech/compbiobench-runner>
+- CompBioBench runner fork with `PiProvider` (Pi harness for
+  locally-served models):
+  <https://github.com/vjcitn/compbiobench-runner>
 - `CBBBioc` source: <https://github.com/vjcitn/CBBBioc>
 
 ## Session info
@@ -178,17 +188,17 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] DT_0.34.0        CBBBioc_0.0.2    BiocStyle_2.41.0
+#> [1] DT_0.34.0        CBBBioc_0.0.4    BiocStyle_2.42.0
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] cli_3.6.6           knitr_1.52          rlang_1.3.0        
-#>  [4] xfun_0.61           otel_0.2.0          textshaping_1.0.5  
+#>  [4] xfun_0.63           otel_0.3.0          textshaping_1.1.0  
 #>  [7] jsonlite_2.0.0      htmltools_0.5.9     ragg_1.5.2         
-#> [10] sass_0.4.10         rmarkdown_2.32      crosstalk_1.2.2    
+#> [10] sass_0.5.0          rmarkdown_2.32      crosstalk_1.2.2    
 #> [13] evaluate_1.0.5      jquerylib_0.1.4     fastmap_1.2.0      
 #> [16] yaml_2.3.12         lifecycle_1.0.5     bookdown_0.48      
 #> [19] BiocManager_1.30.27 compiler_4.6.1      fs_2.1.0           
-#> [22] htmlwidgets_1.6.4   systemfonts_1.3.2   digest_0.6.39      
+#> [22] htmlwidgets_1.6.4   systemfonts_1.3.4   digest_0.6.39      
 #> [25] R6_2.6.1            magrittr_2.0.5      bslib_0.12.0       
 #> [28] tools_4.6.1         pkgdown_2.2.1       cachem_1.1.0       
 #> [31] desc_1.4.3

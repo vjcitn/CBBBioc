@@ -11,8 +11,11 @@
 <url><loc>https://vjcitn.github.io/CBBBioc/reference/cbb_fetch_files.html</loc></url>
 <url><loc>https://vjcitn.github.io/CBBBioc/reference/cbb_filecache.html</loc></url>
 <url><loc>https://vjcitn.github.io/CBBBioc/reference/cbb_question.html</loc></url>
+<url><loc>https://vjcitn.github.io/CBBBioc/reference/cbb_run_question.html</loc></url>
 <url><loc>https://vjcitn.github.io/CBBBioc/reference/cbb_setup_workspace.html</loc></url>
 <url><loc>https://vjcitn.github.io/CBBBioc/reference/cbb_url.html</loc></url>
+<url><loc>https://vjcitn.github.io/CBBBioc/reference/dot-cbb_parse_jsonl_line.html</loc></url>
+<url><loc>https://vjcitn.github.io/CBBBioc/reference/dot-cbb_pi_parse_events.html</loc></url>
 <url><loc>https://vjcitn.github.io/CBBBioc/reference/dot-cbb_write_prompt_md.html</loc></url>
 <url><loc>https://vjcitn.github.io/CBBBioc/reference/fixup_files.html</loc></url>
 <url><loc>https://vjcitn.github.io/CBBBioc/reference/index.html</loc></url>

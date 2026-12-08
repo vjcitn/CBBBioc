@@ -12,6 +12,9 @@
   downloads
 - [`cbb_question()`](https://vjcitn.github.io/CBBBioc/reference/cbb_question.md)
   : look up a single question record in v1qs
+- [`cbb_run_question()`](https://vjcitn.github.io/CBBBioc/reference/cbb_run_question.md)
+  : run a v1qs question through the Pi coding agent and return its
+  answer
 - [`cbb_setup_workspace()`](https://vjcitn.github.io/CBBBioc/reference/cbb_setup_workspace.md)
   : set up a self-contained folder for an agent to answer a v1qs
   question
