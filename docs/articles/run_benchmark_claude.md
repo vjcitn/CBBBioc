@@ -10,7 +10,13 @@ CLI, isolating it in its own environment, collecting the answer and cost
 – is the job of the companion Python tool,
 [`compbiobench-runner`](https://github.com/genentech/compbiobench-runner),
 which lives alongside this package as a sibling checkout (not an R
-dependency).
+dependency). (A fork,
+[vjcitn/compbiobench-runner](https://github.com/vjcitn/compbiobench-runner),
+adds a `PiProvider` for driving the Pi coding agent against
+locally-served models instead of Claude;
+[`CBBBioc::cbb_run_question()`](https://vjcitn.github.io/CBBBioc/reference/cbb_run_question.md)
+is the R-side counterpart to that provider – see
+[`?cbb_run_question`](https://vjcitn.github.io/CBBBioc/reference/cbb_run_question.md).)
 
 This vignette is not executed as R code (the commands below are Python/
 conda/shell, run outside R), but documents, with real captured output, a
@@ -263,6 +269,9 @@ column. That worked example is left for a follow-up vignette.
 
 - CompBioBench runner:
   <https://github.com/genentech/compbiobench-runner>
+- CompBioBench runner fork with `PiProvider` (Pi harness for
+  locally-served models):
+  <https://github.com/vjcitn/compbiobench-runner>
 - `CBBBioc` source: <https://github.com/vjcitn/CBBBioc>
 
 ## Session info
@@ -288,17 +297,17 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] BiocStyle_2.41.0
+#> [1] BiocStyle_2.42.0
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] digest_0.6.39       desc_1.4.3          R6_2.6.1           
-#>  [4] bookdown_0.48       fastmap_1.2.0       xfun_0.61          
+#>  [4] bookdown_0.48       fastmap_1.2.0       xfun_0.63          
 #>  [7] cachem_1.1.0        knitr_1.52          htmltools_0.5.9    
 #> [10] rmarkdown_2.32      lifecycle_1.0.5     cli_3.6.6          
-#> [13] sass_0.4.10         pkgdown_2.2.1       textshaping_1.0.5  
-#> [16] jquerylib_0.1.4     systemfonts_1.3.2   compiler_4.6.1     
+#> [13] sass_0.5.0          pkgdown_2.2.1       textshaping_1.1.0  
+#> [16] jquerylib_0.1.4     systemfonts_1.3.4   compiler_4.6.1     
 #> [19] tools_4.6.1         ragg_1.5.2          bslib_0.12.0       
 #> [22] evaluate_1.0.5      yaml_2.3.12         BiocManager_1.30.27
-#> [25] otel_0.2.0          jsonlite_2.0.0      rlang_1.3.0        
+#> [25] otel_0.3.0          jsonlite_2.0.0      rlang_1.3.0        
 #> [28] fs_2.1.0            htmlwidgets_1.6.4
 ```
