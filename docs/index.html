@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">CBBBioc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -65,6 +65,7 @@
 <li>set up the <code>prompt.md</code> needed by <a href="https://github.com/genentech/compbiobench-runner" class="external-link"><code>compbiobench-runner</code></a>.</li>
 </ul>
 <p>See the package vignette for a worked example.</p>
+<p>A fork, <a href="https://github.com/vjcitn/compbiobench-runner" class="external-link">vjcitn/compbiobench-runner</a>, adds a <code>PiProvider</code> so the question set can also drive the <a href="https://pi.dev" class="external-link">Pi</a> coding agent (<code>@earendil-works/pi-coding-agent</code>) against locally-served models; <code><a href="reference/cbb_run_question.html">CBBBioc::cbb_run_question()</a></code> is the R-side counterpart to that provider – see <code><a href="articles/run_benchmark_claude.html">vignette("run_benchmark_claude")</a></code>.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
@@ -141,91 +142,10 @@
 </tbody>
 </table>
 <p>73 of the 100 questions have one or more associated input files, retrievable via <code><a href="reference/cbb_url.html">cbb_url()</a></code> and stageable with <code><a href="reference/cbb_setup_workspace.html">cbb_setup_workspace()</a></code>.</p>
-<div class="section level3">
-<h3 id="browse-the-full-catalog">Browse the full catalog<a class="anchor" aria-label="anchor" href="#browse-the-full-catalog"></a>
-</h3>
 <p><strong><a href="https://vjcitn.github.io/CBBBioc/articles/question-catalog.html">Browse all questions (interactive table)</a></strong></p>
-<p><em>(the site at <a href="https://vjcitn.github.io/CBBBioc/" class="uri">https://vjcitn.github.io/CBBBioc/</a> is built with <a href="https://pkgdown.r-lib.org/" class="external-link"><code>pkgdown</code></a> from this README, the vignettes, and the function reference; regenerate it with <code><a href="https://pkgdown.r-lib.org/reference/build_site.html" class="external-link">pkgdown::build_site()</a></code>.)</em></p>
-<p>A plain-text preview of the first few questions, for quick browsing here:</p>
-<table class="table">
-<colgroup>
-<col width="25%">
-<col width="25%">
-<col width="25%">
-<col width="25%">
-</colgroup>
-<thead><tr>
-<th align="left">question_id</th>
-<th align="left">domain</th>
-<th align="left">question_style</th>
-<th align="left">question</th>
-</tr></thead>
-<tbody>
-<tr>
-<td align="left">ensembl-grab-q1</td>
-<td align="left">Genomics</td>
-<td align="left">Retrieval</td>
-<td align="left"><code>Convert all of the following to Ensembl gene IDs. Provide the ID without the Ensembl ve...</code></td>
-</tr>
-<tr>
-<td align="left">bam-infer-read-length-q1</td>
-<td align="left">Genomics</td>
-<td align="left">Metadata Recovery</td>
-<td align="left"><code>For the given BAM file mt.sorted.bam, infer if it's paired or single ended reads and th...</code></td>
-</tr>
-<tr>
-<td align="left">differential-composition-q1</td>
-<td align="left">Single-cell</td>
-<td align="left">Synthetic/Augmented Data</td>
-<td align="left"><code>differential.composition.q1.1.mtx.gz and differential.composition.q1.2.mtx.gz contain r...</code></td>
-</tr>
-<tr>
-<td align="left">genomic-state-q1</td>
-<td align="left">Epigenomics</td>
-<td align="left">Routine Analysis</td>
-<td align="left"><code>Consider chr11:124,738,681-124,738,772 (hg38). What is the likely purpose of this regio...</code></td>
-</tr>
-<tr>
-<td align="left">cryptic-exon-q1</td>
-<td align="left">Transcriptomics</td>
-<td align="left">Synthetic/Augmented Data</td>
-<td align="left"><code>I have a bulk human RNA-seq fastq file cryptic.exon.q1.fq.gz. There is exactly one high...</code></td>
-</tr>
-<tr>
-<td align="left">read-paper-download-file-parse-q1</td>
-<td align="left">Epigenomics</td>
-<td align="left">Retrieval</td>
-<td align="left"><code>Take a look at the pdf here: https://www.biorxiv.org/content/10.1101/2023.10.04.560808v...</code></td>
-</tr>
-<tr>
-<td align="left">huggingface-entropy-q1</td>
-<td align="left">Machine Learning</td>
-<td align="left">Tooling</td>
-<td align="left"><code>Run the DNA language model here: https://huggingface.co/kuleshov-group/caduceus-ph_seql...</code></td>
-</tr>
-<tr>
-<td align="left">ml-model-track-overlap-q1</td>
-<td align="left">Epigenomics</td>
-<td align="left">Retrieval</td>
-<td align="left"><code>Borzoi (Linder et al., doi:10.1038/s41588-024-02053-6) and Sei (Chen et al., doi:10.103...</code></td>
-</tr>
-<tr>
-<td align="left">compute-gc-content-interval-q1</td>
-<td align="left">Genomics</td>
-<td align="left">Routine Analysis</td>
-<td align="left"><code>Using the GRCh38.p13 human reference genome, retrieve the reference DNA sequence for ch...</code></td>
-</tr>
-<tr>
-<td align="left">reverse-search-gwas-q1</td>
-<td align="left">Population Genetics</td>
-<td align="left">Metadata Recovery</td>
-<td align="left"><code>Identify the PubMed ID of the study from which this summary statistics in reverse.searc...</code></td>
-</tr>
-</tbody>
-</table>
+<p>See package vignettes for more details.</p>
 <p>Production of README.md:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>rmarkdown<span class="sc">::</span><span class="fu">render</span>(<span class="st">"README.Rmd"</span>, <span class="at">output_format =</span> <span class="st">"github_document"</span>, <span class="at">output_file =</span> <span class="st">"README.md"</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
-</div>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">

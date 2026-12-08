@@ -23,6 +23,12 @@ tooling to
 
 See the package vignette for a worked example.
 
+A fork, [vjcitn/compbiobench-runner](https://github.com/vjcitn/compbiobench-runner),
+adds a `PiProvider` so the question set can also drive the
+[Pi](https://pi.dev) coding agent (`@earendil-works/pi-coding-agent`)
+against locally-served models; `CBBBioc::cbb_run_question()` is the
+R-side counterpart to that provider -- see `vignette("run_benchmark_claude")`.
+
 ## Installation
 
 ```r

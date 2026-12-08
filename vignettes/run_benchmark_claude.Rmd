@@ -25,9 +25,10 @@ the companion Python tool,
 which lives alongside this package as a sibling checkout (not an R
 dependency). (A fork,
 [vjcitn/compbiobench-runner](https://github.com/vjcitn/compbiobench-runner),
-adds a `PiProvider` for driving the Pi coding agent against locally-served
-models instead of Claude; `CBBBioc::cbb_run_question()` is the R-side
-counterpart to that provider -- see `?cbb_run_question`.)
+adds a `PiProvider` for driving the
+[Pi](https://pi.dev) coding agent (`@earendil-works/pi-coding-agent`)
+against locally-served models instead of Claude; `CBBBioc::cbb_run_question()`
+is the R-side counterpart to that provider -- see `?cbb_run_question`.)
 
 This vignette is not executed as R code (the commands below are Python/
 conda/shell, run outside R), but documents, with real captured output, a
@@ -261,6 +262,7 @@ follow-up vignette.
 - CompBioBench runner: <https://github.com/genentech/compbiobench-runner>
 - CompBioBench runner fork with `PiProvider` (Pi harness for locally-served
   models): <https://github.com/vjcitn/compbiobench-runner>
+- Pi coding agent: <https://pi.dev>
 - `CBBBioc` source: <https://github.com/vjcitn/CBBBioc>
 
 # Session info

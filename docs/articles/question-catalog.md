@@ -188,7 +188,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] DT_0.34.0        CBBBioc_0.0.4    BiocStyle_2.42.0
+#> [1] DT_0.34.0        CBBBioc_0.0.5    BiocStyle_2.42.0
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] cli_3.6.6           knitr_1.52          rlang_1.3.0        

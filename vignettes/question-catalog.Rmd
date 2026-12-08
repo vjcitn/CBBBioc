@@ -153,6 +153,7 @@ question's files need to be fetched from cloud storage.
 - CompBioBench runner: <https://github.com/genentech/compbiobench-runner>
 - CompBioBench runner fork with `PiProvider` (Pi harness for locally-served
   models): <https://github.com/vjcitn/compbiobench-runner>
+- Pi coding agent: <https://pi.dev>
 - `CBBBioc` source: <https://github.com/vjcitn/CBBBioc>
 
 # Session info
